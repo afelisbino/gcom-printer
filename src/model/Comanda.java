@@ -3,38 +3,21 @@ package model;
 import interfaces.ApiCliente;
 import interfaces.Configuracao;
 import interfaces.Impressora;
-import interfaces.RetornaDadosJson;
 import org.json.*;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
-import java.util.concurrent.ExecutionException;
 
-public class Comanda implements Configuracao, ApiCliente, RetornaDadosJson, Impressora {
-
-    public String buscarPedidoPendente(){
-        return ApiCliente.realizarRequisicaoGet(Configuracao.lerConfiguracao("prop.url"), "pedido/buscar/pendentes", Configuracao.lerConfiguracao("prop.token"), null).join();
-    }
-
-    public String buscarItensPedidoPendente(int ped_id){
-        return ApiCliente.realizarRequisicaoGet(Configuracao.lerConfiguracao("prop.url"), "pedido/buscar/itens", Configuracao.lerConfiguracao("prop.token"), "pedidoId="+ped_id).join();
-    }
+public class Comanda implements Configuracao, ApiCliente, Impressora {
 
     public Boolean atualizarStatusPedido(int ped_id){
 
-        try {
-            String dadosPedido = "{\"Token\":\""+Configuracao.lerConfiguracao("prop.token")+"\",\"pedidoId\":\""+ped_id+"\"}";
-            String response = ApiCliente.realizarRequisicaoPost(Configuracao.lerConfiguracao("prop.url"), "pedido/atualizar", dadosPedido);
+        String dadosPedido = "{\"Token\":\""+Configuracao.lerConfiguracao("prop.token")+"\",\"pedidoId\":\""+ped_id+"\"}";
+        JSONObject response = ApiCliente.realizarRequisicaoPost(Configuracao.lerConfiguracao("prop.url"), "pedido/atualizar", dadosPedido);
 
-            JSONObject responseJson = RetornaDadosJson.retornarJsonObject(response);
+        System.out.println(response.getString("msg"));
+        return response.getBoolean("status");
 
-            System.out.println(responseJson.getString("msg"));
-            return responseJson.getBoolean("status");
-
-        } catch (ExecutionException | InterruptedException e) {
-            System.out.println(e);
-            return false;
-        }
     }
 
     public boolean imprimirComanda(ArrayList<ItemPedido> itens, Pedido pedidoModel, Endereco enderecoModel, Telefone telefoneModel) {

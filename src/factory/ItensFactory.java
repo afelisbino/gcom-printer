@@ -1,7 +1,6 @@
 package factory;
 
 import interfaces.ApiCliente;
-import interfaces.RetornaDadosJson;
 import model.ItemPedido;
 
 import java.sql.Connection;
@@ -10,7 +9,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
-public class ItensFactory implements RetornaDadosJson, ApiCliente {
+public class ItensFactory implements ApiCliente {
 
 	public ArrayList<ItemPedido> buscarItensPedido(Connection connBanco , int ped_id) throws SQLException {
 		
