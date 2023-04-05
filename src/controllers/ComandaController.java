@@ -66,7 +66,13 @@ public class ComandaController implements Configuracao, ApiCliente {
 					}
 
 					comandaModel.imprimirComanda(itensPedidoModelArray, pedidoModel, enderecoModel, telefoneModel);
-					comandaModel.atualizarStatusPedido(pedidoModel.getPed_id());
+					
+					boolean atualizadoStatusPedido;
+					
+					do {
+						atualizadoStatusPedido = comandaModel.atualizarStatusPedido(pedidoModel.getPed_id());
+					}
+					while(!atualizadoStatusPedido);
 
 				} else {
 					System.out.println(pedidoPendenteJson.getString("msg"));

@@ -14,10 +14,14 @@ public class Comanda implements Configuracao, ApiCliente, Impressora {
 
         String dadosPedido = "{\"Token\":\""+Configuracao.lerConfiguracao("prop.token")+"\",\"pedidoId\":\""+ped_id+"\"}";
         JSONObject response = ApiCliente.realizarRequisicaoPost(Configuracao.lerConfiguracao("prop.url"), "pedido/atualizar", dadosPedido);
-
-        System.out.println(response.getString("msg"));
-        return response.getBoolean("status");
-
+        
+        if(response.isEmpty()) {
+        	return false;
+        }
+        else {
+        	System.out.println(response.getString("msg"));
+            return response.getBoolean("status");
+        }
     }
 
     public boolean imprimirComanda(ArrayList<ItemPedido> itens, Pedido pedidoModel, Endereco enderecoModel, Telefone telefoneModel) {
